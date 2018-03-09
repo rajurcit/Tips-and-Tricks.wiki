@@ -1,3 +1,4 @@
+
 $(document).bind('keydown', function(e) {
   if(e.ctrlKey && (e.which == 83)) {
     e.preventDefault();
@@ -5,6 +6,7 @@ $(document).bind('keydown', function(e) {
     return false;
   }
 });
+
 
 $(document).bind('keydown', 'ctrl+s', function(e) {
     e.preventDefault();
