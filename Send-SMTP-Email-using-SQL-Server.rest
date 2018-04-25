@@ -1,0 +1,3 @@
+https://www.aspsnippets.com/Articles/Send-SMTP-Email-using-SQL-Server.aspx
+
+https://www.aspsnippets.com/Articles/Automated-Email-Notifications-using-SQL-Server-Job-Schedular.aspx
