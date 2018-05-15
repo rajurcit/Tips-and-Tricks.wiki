@@ -13,3 +13,11 @@
 <asp:LinkButton ID="lnkUpdate" class="form-control btn-default" Text="Submit" runat="server"
                                 OnClientClick="return confirm('Do you want to Submit?');" OnClick="OnlnkSubmit" />
 
+
+protected void OnlnkSubmit(object sender, EventArgs e)
+    {
+        clsTicketInfo obj = new clsTicketInfo();
+        RepeaterItem item = (sender as LinkButton).Parent as RepeaterItem;
+        var EmpCodes = (item.FindControl("hdnEmpCode") as HiddenField);
+}
+
