@@ -1,0 +1,9 @@
+ <span style='font-size: 12px; color: Red; font-weight: bold; <%# (Eval("InformationVerified").ToString() != "") ? "display: none;": "" %>'>
+                                Waiting...<br />
+                            </span>By
+                            <%#Eval("DepartmentName")%>
+                            <span style="font-size: 14px; color: Green; font-weight: bold;">
+                                <%#Eval("InformationVerified").ToString() == "Accept" ? "Accepted" : ""%></span>
+                            <span style="font-size: 14px; color: Red; font-weight: bold;">
+                                <%#Eval("InformationVerified").ToString() == "Decline" ? "Decline" : ""%>
+                            </span>
