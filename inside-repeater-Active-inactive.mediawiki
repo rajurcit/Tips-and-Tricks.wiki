@@ -7,3 +7,9 @@
                             <span style="font-size: 14px; color: Red; font-weight: bold;">
                                 <%#Eval("InformationVerified").ToString() == "Decline" ? "Decline" : ""%>
                             </span>
+
+
+
+<asp:LinkButton ID="lnkUpdate" class="form-control btn-default" Text="Submit" runat="server"
+                                OnClientClick="return confirm('Do you want to Submit?');" OnClick="OnlnkSubmit" />
+
