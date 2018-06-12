@@ -1,0 +1,9 @@
+SELECT Programe,SubPrograme, STUFF(CONVERT(CHAR(8), DATEADD(SECOND, theHours + theMinutes + theSeconds, '19000101'), 8), 1, 2, CAST((theHours + theMinutes+theSeconds) / 3600 AS VARCHAR(12)))
+FROM 
+( 
+SELECT Programe,SubPrograme, ABS(SUM(CASE CHARINDEX(':', ActualLoginHours) WHEN 0 THEN 0 ELSE 3600 * LEFT(ActualLoginHours, CHARINDEX(':', ActualLoginHours) - 1) END)) AS theHours, 
+ABS(SUM(CASE CHARINDEX(':', ActualLoginHours) WHEN 0 THEN 0 ELSE 60 * SUBSTRING(ActualLoginHours, CHARINDEX(':', ActualLoginHours) + 1, 2) END)) AS theMinutes
+,ABS(SUM(CASE CHARINDEX(':', ActualLoginHours) WHEN 0 THEN 0 ELSE  SUBSTRING(ActualLoginHours, CHARINDEX(':', ActualLoginHours) + 4, 2) END)) AS theSeconds
+FROM #temp2  
+group by Programe,SubPrograme
+) AS d
