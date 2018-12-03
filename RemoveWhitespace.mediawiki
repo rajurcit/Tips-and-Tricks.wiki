@@ -1,0 +1,6 @@
+ public void RemoveWhitespace()
+    {
+        var str = "  c  sharp  "; 
+        str = str.Trim();
+        str = Regex.Replace(str, @"\s+", " "); 
+    }
